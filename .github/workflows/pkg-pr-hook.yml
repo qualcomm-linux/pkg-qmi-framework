@@ -17,9 +17,9 @@ jobs:
   build:
     name: PR Build
     if: ${{ github.event.action != 'closed' || github.event.pull_request.merged == true }}
-    uses: qualcomm-linux/qli-ci/.github/workflows/pkg-build-reusable-workflow.yml@main
+    uses: qualcomm-linux/qli-ci/.github/workflows/pkg-build-reusable-workflow.yml@feat/ubuntuindebusine
     with:
-      qli-ci-ref: main
+      qli-ci-ref: feat/ubuntuindebusine
       # PRE-MERGE: use the PR head branch (github.head_ref)
       # POST-MERGE: use the base branch name from the PR
       debian-ref: ${{ (github.event.action == 'closed' && github.event.pull_request.merged) && github.event.pull_request.base.ref || github.head_ref }}
